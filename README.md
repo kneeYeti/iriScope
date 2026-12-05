@@ -30,20 +30,15 @@ The effects are educational approximations, not a vision test or a diagnostic to
 - CSS filters handle distance-weighted blur and colour shifts. Cataract adds haze and glare overlays, while astigmatism uses an SVG filter for directional blur and offset copies of edges.
 - Uploaded images stay in the browser as temporary object URLs. A small History API router keeps images and settings in memory while you browse the site. Refreshing the page clears that session.
 
-## Screenshots
+## Preview
 
-Open any preview to see it at full size.
+**Homepage**
 
-<table>
-  <tr>
-    <td><strong>Homepage</strong><br><a href="assets/screenshots/homepage-desktop.webp"><img src="assets/screenshots/homepage-desktop.webp" alt="Iriscope homepage with five condition bubbles and vision trivia" width="300"></a></td>
-    <td><strong>Myopia simulator</strong><br><a href="assets/screenshots/myopia-simulator.webp"><img src="assets/screenshots/myopia-simulator.webp" alt="An original street scene beside a blurred myopia preview" width="300"></a></td>
-  </tr>
-  <tr>
-    <td><strong>Colour blindness simulator</strong><br><a href="assets/screenshots/colour-blindness-simulator.webp"><img src="assets/screenshots/colour-blindness-simulator.webp" alt="A laptop sample with original and protanopia views side by side" width="300"></a></td>
-    <td><strong>Astigmatism guide</strong><br><a href="assets/screenshots/astigmatism-guide.webp"><img src="assets/screenshots/astigmatism-guide.webp" alt="Astigmatism guide illustrating doubled edges on text and lines" width="300"></a></td>
-  </tr>
-</table>
+<a href="assets/screenshots/homepage-desktop.webp"><img src="assets/screenshots/homepage-desktop.webp" alt="Iriscope homepage with five condition bubbles and vision trivia" width="680"></a>
+
+**Simulator demo**
+
+<a href="assets/screenshots/simulator-preview.gif"><img src="assets/screenshots/simulator-preview.gif" alt="Animated preview of the original and simulated views in the Iriscope simulator" width="680"></a>
 
 ## Run locally
 
