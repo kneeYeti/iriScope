@@ -1,0 +1,682 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  line-height: var(--line-height-body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 217, 223, 0.82), transparent 28%),
+    radial-gradient(circle at 85% 18%, rgba(255, 238, 205, 0.84), transparent 22%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 50;
+  transform: translateY(-140%);
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--accent-deep);
+  color: white;
+  text-decoration: none;
+  transition: transform 0.16s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+
+.hero {
+  min-height: 82vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+  color: var(--accent-deep);
+}
+
+h1 {
+  font-family: var(--font-display);
+  margin: 10px 0 0;
+  font-size: clamp(2.75rem, 7vw, 4rem);
+  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-semibold);
+}
+
+.subtext {
+  max-width: 680px;
+  margin: 18px 0 0;
+  font-size: var(--font-size-reading);
+  line-height: var(--line-height-reading);
+  color: var(--muted);
+}
+
+.lens-container {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-top: 72px;
+}
+
+.lens-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 18px;
+}
+
+.lens-row-secondary {
+  margin-top: 6px;
+}
+
+.lens {
+  position: relative;
+  width: 198px;
+  height: 198px;
+  border: 0;
+  border-radius: 50%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.22), transparent 20%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.35) 22%, rgba(255, 255, 255, 0.12) 44%, rgba(184, 117, 150, 0.2) 100%);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 18px 34px rgba(255, 255, 255, 0.74),
+    inset 0 0 0 9px rgba(255, 255, 255, 0.09),
+    inset 16px 0 28px rgba(255, 255, 255, 0.08),
+    inset -16px 0 28px rgba(255, 255, 255, 0.05),
+    inset 0 -24px 40px rgba(255, 255, 255, 0.08),
+    0 24px 52px rgba(88, 40, 63, 0.18);
+  backdrop-filter: blur(16px) saturate(130%);
+  --float-lift: 24px;
+  --sway: 7px;
+  margin-top: 0;
+  transition: box-shadow 0.18s ease, filter 0.18s ease;
+  animation: float 3.8s cubic-bezier(0.42, 0.05, 0.58, 0.95) infinite;
+  will-change: transform;
+}
+
+.lens-container.motion-suspended .lens {
+  animation-play-state: paused;
+}
+
+.lens::before {
+  content: "";
+  position: absolute;
+  width: 74%;
+  height: 28%;
+  top: 9%;
+  left: 10%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.08));
+  filter: blur(8px);
+}
+
+.lens::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 72%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(255, 255, 255, 0.18) 64%, rgba(255, 255, 255, 0.03) 70%, transparent 76%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 18px 0 24px rgba(255, 255, 255, 0.05),
+    inset -18px 0 24px rgba(255, 255, 255, 0.03);
+  opacity: 0.95;
+}
+
+.lens::after {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.68), transparent 48%),
+    radial-gradient(circle at 68% 72%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(255, 255, 255, 0.18) 64%, rgba(255, 255, 255, 0.03) 70%, transparent 76%);
+}
+
+.lens .lens-title,
+.lens .lens-copy {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.lens-myopia {
+  margin-top: 10px;
+  --float-lift: 22px;
+  --sway: -6px;
+  animation-delay: 0.1s;
+}
+
+.lens-hypermetropia {
+  margin-top: 62px;
+  --float-lift: 28px;
+  --sway: 5px;
+  animation-delay: 0.45s;
+}
+
+.lens-cataract {
+  margin-top: 18px;
+  --float-lift: 23px;
+  --sway: 8px;
+  animation-delay: 0.2s;
+}
+
+.lens-astigmatism {
+  margin-top: 66px;
+  --float-lift: 27px;
+  --sway: -5px;
+  animation-delay: 0.55s;
+}
+
+.lens-colour-blindness {
+  width: 188px;
+  height: 188px;
+  margin-top: 8px;
+  --float-lift: 19px;
+  --sway: 4px;
+  animation-delay: 0.32s;
+  background:
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.18), transparent 20%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.2), transparent 24%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(145deg, rgba(246, 245, 247, 0.94), rgba(228, 230, 235, 0.84) 55%, rgba(210, 214, 220, 0.74)),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.3) 22%, rgba(255, 255, 255, 0.08) 44%, rgba(154, 158, 166, 0.22) 100%);
+}
+
+.lens-colour-blindness .lens-copy {
+  max-width: 132px;
+}
+
+.lens:hover {
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 18px 36px rgba(255, 255, 255, 0.78),
+    inset 0 0 0 10px rgba(255, 255, 255, 0.1),
+    inset 16px 0 28px rgba(255, 255, 255, 0.1),
+    inset -16px 0 28px rgba(255, 255, 255, 0.06),
+    inset 0 -24px 42px rgba(255, 255, 255, 0.12),
+    0 30px 58px rgba(88, 40, 63, 0.22);
+}
+
+.lens-title {
+  font-family: var(--font-display);
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.lens-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 140px;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--muted);
+}
+
+.lens-myopia {
+  background:
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.22), transparent 20%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.35) 22%, rgba(255, 255, 255, 0.12) 44%, rgba(129, 167, 198, 0.24) 100%);
+}
+
+.lens-hypermetropia {
+  background:
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.22), transparent 20%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.35) 22%, rgba(255, 255, 255, 0.12) 44%, rgba(219, 178, 119, 0.26) 100%);
+}
+
+.lens-cataract {
+  background:
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.22), transparent 20%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.35) 22%, rgba(255, 255, 255, 0.12) 44%, rgba(189, 177, 155, 0.26) 100%);
+}
+
+.lens-astigmatism {
+  background:
+    radial-gradient(circle at 78% 78%, rgba(255, 255, 255, 0.22), transparent 20%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.35) 22%, rgba(255, 255, 255, 0.12) 44%, rgba(136, 156, 130, 0.26) 100%);
+}
+
+.trivia-section {
+  margin-top: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.section-heading {
+  max-width: 680px;
+}
+
+.section-heading h2 {
+  font-family: var(--font-display);
+  margin: var(--space-3) 0 0;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: var(--line-height-tight);
+}
+
+.trivia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.trivia-card {
+  padding: var(--padding-editorial);
+  border-radius: var(--radius-editorial);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.trivia-card h3 {
+  font-family: var(--font-display);
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  line-height: var(--line-height-tight);
+}
+
+.trivia-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.ripple {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rippleAnim 0.45s ease-out;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  from {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  18% {
+    transform: translate3d(calc(var(--sway) * 0.56), calc(var(--float-lift) * -0.46), 0) scale(1.014);
+  }
+
+  38% {
+    transform: translate3d(var(--sway), calc(var(--float-lift) * -1.02), 0) scale(1.03);
+  }
+
+  58% {
+    transform: translate3d(calc(var(--sway) * -0.48), calc(var(--float-lift) * -0.66), 0) scale(1.018);
+  }
+
+  78% {
+    transform: translate3d(calc(var(--sway) * 0.38), calc(var(--float-lift) * -0.22), 0) scale(1.01);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    min-height: auto;
+    padding-top: 40px;
+  }
+
+  .lens-container {
+    gap: 22px;
+    margin-top: 48px;
+  }
+
+  .lens-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lens-myopia,
+  .lens-hypermetropia,
+  .lens-cataract,
+  .lens-astigmatism,
+  .lens-colour-blindness {
+    margin-top: 0;
+  }
+
+  .trivia-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 20px, 100%);
+  }
+
+  .subtext {
+    font-size: var(--font-size-base);
+  }
+
+  .lens {
+    width: 182px;
+    height: 182px;
+  }
+
+  .lens-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .trivia-card h3 {
+    font-size: var(--font-size-xl);
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.lens-title {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.lens-copy,
+.subtext,
+.trivia-card p {
+  color: var(--muted);
+}
+
+.lens:active {
+  filter: brightness(0.95);
+}
+
+.page-shell {
+  width: min(1280px, calc(100% - 32px));
+  padding: 16px 0 48px;
+}
+
+.hero {
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 52px);
+  padding: 0;
+  text-align: left;
+}
+
+.hero-copy {
+  max-width: 560px;
+  justify-self: start;
+}
+
+.hero-wordmark {
+  margin: 0;
+  color: var(--accent-deep);
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 6vw, 6rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.055em;
+  line-height: 0.98;
+}
+
+.hero h1 {
+  margin: 18px 0 0;
+  font-size: clamp(2.2rem, 3.3vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 span:last-child {
+  color: var(--accent-deep);
+}
+
+.hero .subtext {
+  max-width: 410px;
+  margin: 16px 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-reading);
+  line-height: 1.65;
+}
+
+.lens-container {
+  position: relative;
+  display: block;
+  width: min(100%, 620px);
+  height: 560px;
+  margin: 0 auto;
+  padding: 0;
+  justify-self: center;
+  isolation: isolate;
+}
+
+.lens-position {
+  position: absolute;
+  display: grid;
+  width: max-content;
+  height: max-content;
+  transform: translate(-50%, -50%);
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  z-index: 1;
+}
+
+.lens-position:hover,
+.lens-position:focus-within {
+  z-index: 2;
+}
+
+/* Position the wrappers so the buttons can animate their own transforms. */
+.lens-position-myopia { left: 52%; top: 26%; }
+.lens-position-colour-blindness { left: 86%; top: 22%; }
+.lens-position-hypermetropia { left: 24%; top: 54%; }
+.lens-position-astigmatism { left: 86%; top: 64%; }
+.lens-position-cataract { left: 51.6%; top: 78.2%; }
+
+.lens-position > .lens {
+  margin: 0;
+}
+
+.lens-position .lens-myopia { width: 190px; height: 190px; }
+.lens-position .lens-hypermetropia { width: 198px; height: 198px; }
+.lens-position .lens-cataract { width: 194px; height: 194px; }
+.lens-position .lens-astigmatism { width: 188px; height: 188px; }
+.lens-position .lens-colour-blindness { width: 182px; height: 182px; }
+
+.trivia-section {
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 14px;
+    padding: 24px 0 10px;
+  }
+
+  .hero-copy {
+    max-width: 680px;
+  }
+
+  .hero-wordmark {
+    font-size: clamp(4.5rem, 9vw, 6rem);
+  }
+
+  .hero .subtext {
+    max-width: 580px;
+  }
+
+  .lens-container {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 20px, 100%);
+    padding-top: 12px;
+  }
+
+  .hero {
+    gap: 10px;
+    padding: 12px 0 0;
+  }
+
+  .hero-wordmark {
+    font-size: clamp(3.25rem, 13vw, 4.5rem);
+  }
+
+  .hero h1 {
+    margin-top: 14px;
+    font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+  }
+
+  .hero .subtext {
+    max-width: 430px;
+    margin-top: 14px;
+    font-size: var(--font-size-base);
+  }
+
+  .lens-container {
+    width: min(100%, 400px);
+    height: 470px;
+    margin-top: 0;
+  }
+
+  .lens-position-myopia { left: 32.4%; top: 20%; }
+  .lens-position-colour-blindness { left: 72.2%; top: 17%; }
+  .lens-position-hypermetropia { left: 24.5%; top: 55%; }
+  .lens-position-astigmatism { left: 82.5%; top: 58%; }
+  .lens-position-cataract { left: 51.4%; top: 82%; }
+
+  .lens-position .lens-myopia { width: 130px; height: 130px; }
+  .lens-position .lens-hypermetropia { width: 138px; height: 138px; }
+  .lens-position .lens-cataract { width: 132px; height: 132px; }
+  .lens-position .lens-astigmatism { width: 126px; height: 126px; }
+  .lens-position .lens-colour-blindness { width: 126px; height: 126px; }
+
+  .lens-position > .lens {
+    padding: 14px;
+    gap: 5px;
+  }
+
+  .lens-title {
+    font-size: var(--font-size-sm);
+    text-align: center;
+  }
+
+  .lens-copy {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 350px) {
+  .lens-container {
+    height: 470px;
+  }
+
+  .lens-position-myopia { left: 30.3%; top: 21.3%; }
+  .lens-position-colour-blindness { left: 76.3%; top: 17.8%; }
+  .lens-position-hypermetropia { left: 24.3%; top: 53.3%; }
+  .lens-position-astigmatism { left: 82.3%; top: 57.5%; }
+  .lens-position-cataract { left: 45.7%; top: 81.3%; }
+
+  .lens-position .lens-myopia { width: 124px; height: 124px; }
+  .lens-position .lens-hypermetropia { width: 128px; height: 128px; }
+  .lens-position .lens-cataract { width: 124px; height: 124px; }
+  .lens-position .lens-astigmatism { width: 110px; height: 110px; }
+  .lens-position .lens-colour-blindness { width: 118px; height: 118px; }
+
+  .lens-position > .lens { padding: 12px; gap: 4px; }
+  .lens-title { font-size: 0.875rem; }
+  .lens-copy { font-size: 0.72rem; }
+}

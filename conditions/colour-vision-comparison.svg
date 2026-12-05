@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative colour-vision comparison</title>
+  <desc id="desc">A pair of red and green status tiles is shown with typical colour vision and in a simplified deuteranopia example. Text and different shapes remain visible in both views.</desc>
+  <rect width="1120" height="420" rx="24" fill="#fff9f5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c">
+    <text x="40" y="46" font-size="17" font-weight="700" letter-spacing="1.2">TYPICAL COLOUR VISION</text>
+    <text x="600" y="46" font-size="17" font-weight="700" letter-spacing="1.2">DEUTERANOPIA EXAMPLE</text>
+  </g>
+  <g transform="translate(20 64)">
+    <rect width="530" height="332" rx="18" fill="#f7e8ed" stroke="#927483"/>
+    <rect x="55" y="58" width="420" height="92" rx="14" fill="#a62f43"/>
+    <circle cx="100" cy="104" r="20" fill="#fff9f5"/><text x="142" y="113" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#fff9f5">STOP</text>
+    <rect x="55" y="178" width="420" height="92" rx="14" fill="#34714f"/>
+    <path d="M100 197 122 224 100 251 78 224z" fill="#fff9f5"/><text x="142" y="233" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#fff9f5">GO</text>
+    <text x="265" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#65525f">Shape and text reinforce the colour cue</text>
+  </g>
+  <g transform="translate(570 64)">
+    <rect width="530" height="332" rx="18" fill="#f7e8ed" stroke="#927483"/>
+    <rect x="55" y="58" width="420" height="92" rx="14" fill="#84674f"/>
+    <circle cx="100" cy="104" r="20" fill="#fff9f5"/><text x="142" y="113" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#fff9f5">STOP</text>
+    <rect x="55" y="178" width="420" height="92" rx="14" fill="#77704e"/>
+    <path d="M100 197 122 224 100 251 78 224z" fill="#fff9f5"/><text x="142" y="233" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#fff9f5">GO</text>
+    <text x="265" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#65525f">Illustrative palette; personal perception varies</text>
+  </g>
+</svg>

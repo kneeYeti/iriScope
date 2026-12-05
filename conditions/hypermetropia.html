@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iriscope | Hypermetropia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/design-tokens.css?v=phase3-2">
+  <link rel="stylesheet" href="condition.css?v=phase3-2">
+</head>
+
+<body data-condition="hypermetropia">
+  <a class="skip-link" href="#conditionContent">Skip to condition explanation</a>
+
+  <div class="page-shell">
+    <a class="home-button" href="../homepage/index.html" aria-label="Go to homepage" title="Home">&#8962;</a>
+    <nav class="topbar" aria-label="Condition guide navigation">
+      <a class="brand" href="../homepage/index.html">Iriscope</a>
+      <div class="nav-links">
+        <a href="myopia.html" data-condition="myopia">Myopia</a>
+        <a href="hypermetropia.html" data-condition="hypermetropia">Hypermetropia</a>
+        <a href="cataract.html" data-condition="cataract">Cataract</a>
+        <a href="astigmatism.html" data-condition="astigmatism">Astigmatism</a>
+        <a href="colour-blindness.html" data-condition="colour-blindness">Colour Blindness</a>
+      </div>
+    </nav>
+
+    <header class="guide-intro">
+      <div>
+        <p class="eyebrow">Condition guide</p>
+        <p class="condition-alias" data-guide-field="alternateName"></p>
+        <h1 data-guide-field="title"></h1>
+        <p class="guide-introduction" data-guide-field="introduction"></p>
+      </div>
+      <p class="guide-intro-note">Explore a simplified explanation, then try the interactive approximation.</p>
+    </header>
+
+    <main class="guide-content" id="conditionContent" tabindex="-1">
+      <section class="guide-section" aria-labelledby="comparisonTitle">
+        <header class="section-heading-row">
+          <div><p class="eyebrow">Observe</p><h2 id="comparisonTitle">What may change in vision?</h2></div>
+        </header>
+        <div class="guide-feature-grid">
+          <figure class="comparison-figure">
+            <img data-guide-image="comparison" alt="" width="1120" height="420" loading="lazy" decoding="async">
+            <figcaption data-guide-field="comparisonCaption"></figcaption>
+          </figure>
+          <aside class="observation-panel" aria-labelledby="effectTitle">
+            <p class="eyebrow">Key observations</p>
+            <h3 id="effectTitle" data-guide-field="effectTitle"></h3>
+            <p data-guide-field="effectSummary"></p>
+            <ul class="observation-list" data-guide-list="observations"></ul>
+            <a class="primary-link simulator-entry" data-guide-simulator href="../Simulate/simulate.html">Open the simulator</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-section how-section" aria-labelledby="howTitle">
+        <header class="section-heading-row">
+          <div><p class="eyebrow">A simple model</p><h2 id="howTitle">How it works</h2></div>
+        </header>
+        <div class="how-grid">
+          <div class="how-copy">
+            <h3 data-guide-field="mechanismTitle"></h3>
+            <p data-guide-field="mechanism"></p>
+            <p class="diagram-note">The diagram is simplified for learning and is not to scale.</p>
+          </div>
+          <figure class="mechanism-figure">
+            <img data-guide-image="mechanism" alt="" width="760" height="360" loading="lazy" decoding="async">
+            <figcaption data-guide-field="mechanismCaption"></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="guide-section additional-section" aria-labelledby="additionalTitle">
+        <header class="section-heading-row">
+          <div><p class="eyebrow">More to explore</p><h2 id="additionalTitle">Additional information</h2></div>
+        </header>
+        <div class="editorial-list" data-guide-editorial></div>
+      </section>
+
+      <footer class="guide-footer">
+        <section aria-labelledby="referencesTitle">
+          <h2 id="referencesTitle">Medical references</h2>
+          <ul class="reference-list" data-guide-references></ul>
+        </section>
+        <section class="disclaimer" aria-labelledby="disclaimerTitle">
+          <h2 id="disclaimerTitle">Educational note</h2>
+          <p>Iriscope is for education and awareness, not diagnosis or treatment. Its visual examples are simplified approximations; individual experiences differ. They are not a substitute for an eye examination or advice from an eye-care professional.</p>
+        </section>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../shared/app-router.js"></script>
+  <script src="../shared/condition-data.js"></script>
+  <script src="guide-data.js"></script>
+  <script src="condition.js"></script>
+</body>
+
+</html>

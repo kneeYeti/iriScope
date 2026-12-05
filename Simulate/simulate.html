@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iriscope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/design-tokens.css?v=phase3-2">
+  <link rel="stylesheet" href="style.css?v=phase5-1-compact">
+  <script src="../shared/app-router.js" defer></script>
+  <script src="../shared/condition-data.js" defer></script>
+  <script src="script.js?v=phase5-1-compact" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#imageWorkspace">Skip to image workspace</a>
+  <svg class="filter-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="astigmatismFilter" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur id="astigmatismBlur" in="SourceGraphic" stdDeviation="0 0" result="blurred"></feGaussianBlur>
+        <feOffset id="astigmatismGhostA" in="blurred" dx="0" dy="0" result="ghostA"></feOffset>
+        <feOffset id="astigmatismGhostB" in="blurred" dx="0" dy="0" result="ghostB"></feOffset>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"></feMergeNode>
+          <feMergeNode in="ghostA"></feMergeNode>
+          <feMergeNode in="ghostB"></feMergeNode>
+        </feMerge>
+      </filter>
+      <filter id="protanopiaFilter">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"></feColorMatrix>
+      </filter>
+      <filter id="deuteranopiaFilter">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"></feColorMatrix>
+      </filter>
+      <filter id="tritanopiaFilter">
+        <feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"></feColorMatrix>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="main-container">
+    <a class="home-button" href="../homepage/index.html" aria-label="Go to homepage" title="Home">&#8962;</a>
+
+    <nav class="topbar" aria-label="Condition navigation">
+      <a class="brand" href="../homepage/index.html">Iriscope</a>
+      <details class="condition-switcher" id="conditionSwitcher">
+        <summary aria-live="polite">
+          <span class="condition-kicker">Vision simulator</span>
+          <span class="condition-trigger-line">
+            <span id="conditionSubtitle" class="condition-phrase">Myopia</span>
+            <svg class="condition-chevron" aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+              <path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+            </svg>
+          </span>
+        </summary>
+        <div class="condition-menu" id="conditionMenu" role="group" aria-label="Choose a vision condition">
+          <a href="simulate.html?condition=myopia" data-simulator-condition="myopia">Myopia<span aria-hidden="true">&#10003;</span></a>
+          <a href="simulate.html?condition=hypermetropia" data-simulator-condition="hypermetropia">Hypermetropia<span aria-hidden="true">&#10003;</span></a>
+          <a href="simulate.html?condition=astigmatism" data-simulator-condition="astigmatism">Astigmatism<span aria-hidden="true">&#10003;</span></a>
+          <a href="simulate.html?condition=cataract" data-simulator-condition="cataract">Cataract<span aria-hidden="true">&#10003;</span></a>
+          <a href="simulate.html?condition=colour-blindness" data-simulator-condition="colour-blindness">Colour Blindness<span aria-hidden="true">&#10003;</span></a>
+        </div>
+      </details>
+    </nav>
+
+    <main class="simulator-steps">
+      <div class="simulator-workspace">
+      <section class="step-section compare-step image-workspace" id="imageWorkspace" aria-labelledby="workspaceTitle">
+        <header class="step-heading compare-heading">
+          <h1 id="workspaceTitle">Image workspace</h1>
+          <a id="guideLink" class="guide-link" href="../conditions/myopia.html">About Myopia</a>
+        </header>
+        <div id="imageWorkspaceFrame" class="image-workspace-frame">
+        <div id="workspaceToolbar" class="workspace-toolbar" hidden>
+          <button type="button" id="changeImageButton" class="toolbar-button">Change image</button>
+          <label class="sr-only" for="activeSampleSelect">Choose a sample image</label>
+          <select id="activeSampleSelect" class="sample-select" aria-label="Choose a sample image">
+            <option value="">Choose a sample</option>
+            <option value="phone">Phone Reading</option>
+            <option value="laptop">Laptop View</option>
+            <option value="street">Street Distance</option>
+          </select>
+          <button type="button" id="compareToggle" class="secondary-button" onclick="toggleCompare()" aria-pressed="true" aria-controls="compareContainer">Hide comparison</button>
+        </div>
+        <div id="compareContainer" class="image-container compare-active" role="group" aria-label="Image upload workspace. Drop an image here or choose an upload or sample.">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-state-inner">
+                <svg class="upload-icon" aria-hidden="true" viewBox="0 0 48 48" focusable="false">
+                  <path d="M24 32V10m0 0-8 8m8-8 8 8M10 29v8a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                </svg>
+                <h2>Drop an image here</h2>
+                <span class="upload-separator">or</span>
+                <button type="button" id="uploadButton" class="primary-button" aria-describedby="uploadHelp">Upload image</button>
+                <div class="empty-samples">
+                  <span class="sample-title">Or try a sample</span>
+                  <div class="sample-buttons" aria-label="Sample images">
+                    <button type="button" class="sample-button" data-scene="phone">Phone Reading</button>
+                    <button type="button" class="sample-button" data-scene="laptop">Laptop View</button>
+                    <button type="button" class="sample-button" data-scene="street">Street Distance</button>
+                  </div>
+                </div>
+                <p id="uploadHelp" class="upload-help">Your image is kept for this browser session only.</p>
+            </div>
+          </div>
+          <div class="image-panel original-panel">
+            <span class="image-label">Original</span>
+            <img id="original" alt="Original image preview">
+          </div>
+
+          <div class="image-panel simulated-panel">
+            <span class="image-label">Simulated</span>
+            <img id="preview" alt="Vision simulation preview">
+            <div id="simulatedOverlay" class="simulated-overlay"></div>
+          </div>
+
+          <input type="file" id="upload" class="sr-only" accept="image/*" tabindex="-1" aria-label="Choose an image file" aria-describedby="uploadHelp">
+          <div id="blurOverlay"></div>
+        </div>
+        <p id="sceneStatus" class="scene-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        </div>
+      </section>
+
+      <section class="step-section adjust-step" aria-labelledby="adjustTitle">
+        <header class="step-heading">
+          <h2 id="adjustTitle">Vision controls</h2>
+        </header>
+        <div class="simulator-body">
+          <div class="focus-container" id="focusContainer">
+            <div class="focus-heading">
+              <strong>Viewing distance</strong>
+              <output id="focusCurrentValue" for="focus">50 cm</output>
+            </div>
+            <div class="focus-slider-wrapper">
+              <label class="sr-only" for="focus">Focus distance</label>
+              <input type="range" id="focus" min="0" max="2" step="0.01" value="1" aria-describedby="focusHelp">
+              <div id="focusValue" aria-hidden="true">50 cm</div>
+              <div class="focus-ticks" aria-hidden="true">
+                <span class="focus-tick focus-tick-start"></span>
+                <span class="focus-tick focus-tick-mid"></span>
+                <span class="focus-tick focus-tick-end"></span>
+              </div>
+            </div>
+
+            <div class="focus-labels" id="focusHelp">
+              <div class="focus-label focus-label-near">
+                <span class="focus-label-title">Near</span>
+                <small>Phone · ~20 cm</small>
+              </div>
+              <div class="focus-label focus-label-mid">
+                <span class="focus-label-title">Mid</span>
+                <small>Laptop · ~50 cm</small>
+              </div>
+              <div class="focus-label focus-label-far">
+                <span class="focus-label-title">Far</span>
+                <small>Infinity (∞)</small>
+              </div>
+            </div>
+          </div>
+          <div class="control-container" id="simulatorControls">
+            <div id="visionReadout" class="vision-readout">
+              <p class="vision-readout-heading"><span id="conditionLabel">Myopia</span></p>
+              <p class="vision-readout-value"><span id="diopter">0.0</span><span id="diopterUnit">D</span></p>
+              <p class="vision-readout-tag"><span id="tag">Clear vision</span></p>
+            </div>
+
+            <div id="colourBlindnessControls" class="colour-controls" hidden>
+              <p class="colour-controls-eyebrow">Simulation Type</p>
+              <div class="colour-subtype-buttons" aria-label="Colour blindness subtype">
+                <button type="button" class="colour-subtype-button" data-colour-subtype="protanopia">Protanopia</button>
+                <button type="button" class="colour-subtype-button" data-colour-subtype="deuteranopia">Deuteranopia</button>
+                <button type="button" class="colour-subtype-button" data-colour-subtype="tritanopia">Tritanopia</button>
+              </div>
+              <p id="colourSubtypeLabel" class="colour-subtype-label">Deuteranopia</p>
+              <p class="simulation-note">Educational approximation; it does not reproduce every person's colour vision.</p>
+            </div>
+
+            <p id="description" aria-live="polite"></p>
+
+            <div id="visionControls">
+              <div class="diopter-slider-wrapper">
+                <div id="diopterValue">0D</div>
+                <label id="severityLabel" for="diopterSlider">Severity (D)</label>
+                <input type="range" id="diopterSlider" min="0" max="20" step="0.5" value="0" aria-describedby="description">
+              </div>
+              <p class="control-hint" id="severityHint">Increase the value to strengthen the effect.</p>
+
+              <div class="presets" aria-label="Severity presets">
+                <button type="button" id="presetOne">-2.0D</button>
+                <button type="button" id="presetTwo">-10.0D</button>
+                <button type="button" id="presetThree">-18.0D</button>
+              </div>
+
+            </div>
+            <button type="button" class="reset-button" onclick="resetVision()">Reset settings</button>
+          </div>
+        </div>
+      </section>
+      </div>
+
+    </main>
+  </div>
+</body>
+
+</html>

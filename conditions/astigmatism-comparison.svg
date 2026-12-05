@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative comparison for astigmatism</title>
+  <desc id="desc">The same high-contrast letters and line chart are shown twice. In the astigmatism example, edges have a small directional echo to suggest uneven focus.</desc>
+  <rect width="1120" height="420" rx="24" fill="#fff9f5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c">
+    <text x="40" y="46" font-size="17" font-weight="700" letter-spacing="1.2">TYPICAL VIEW</text>
+    <text x="600" y="46" font-size="17" font-weight="700" letter-spacing="1.2">ASTIGMATISM EXAMPLE</text>
+  </g>
+  <g transform="translate(20 64)">
+    <rect width="530" height="332" rx="18" fill="#f7e8ed" stroke="#927483"/>
+    <rect x="48" y="40" width="434" height="250" rx="10" fill="#fffdfb" stroke="#692849" stroke-width="3"/>
+    <text x="265" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-size="58" font-weight="700" fill="#321a2c">EYE</text>
+    <path d="M94 163h342M94 181h342M94 199h342M94 217h342M94 235h342" stroke="#321a2c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M110 262h300" stroke="#87345f" stroke-width="2"/>
+    <text x="265" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#65525f">Clear edges and even line spacing</text>
+  </g>
+  <g transform="translate(570 64)">
+    <rect width="530" height="332" rx="18" fill="#f7e8ed" stroke="#927483"/>
+    <rect x="48" y="40" width="434" height="250" rx="10" fill="#fffdfb" stroke="#692849" stroke-width="3"/>
+    <text x="270" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="58" font-weight="700" fill="#87345f" opacity=".38">EYE</text>
+    <text x="265" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-size="58" font-weight="700" fill="#321a2c">EYE</text>
+    <g stroke="#87345f" stroke-width="5" stroke-linecap="round" opacity=".38"><path d="M98 168h342M98 186h342M98 204h342M98 222h342M98 240h342"/></g>
+    <g stroke="#321a2c" stroke-width="5" stroke-linecap="round"><path d="M94 163h342M94 181h342M94 199h342M94 217h342M94 235h342"/></g>
+    <path d="M110 262h300" stroke="#87345f" stroke-width="2"/>
+    <text x="265" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#65525f">One possible directional edge effect</text>
+  </g>
+</svg>

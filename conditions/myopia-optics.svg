@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Myopia: focus in front of the retina</title>
+  <desc id="desc">A simplified side view of an eye. Parallel rays from a distant object pass through the cornea and lens, converge before the retina, then spread again at the retinal surface.</desc>
+  <rect width="760" height="360" rx="20" fill="#fff9f5"/>
+  <path d="M112 180C167 75 420 62 565 180 420 298 167 285 112 180Z" fill="#f7e8ed" stroke="#321a2c" stroke-width="4"/>
+  <path d="M126 112Q87 180 126 248" fill="none" stroke="#87345f" stroke-width="8"/>
+  <ellipse cx="250" cy="180" rx="25" ry="57" fill="#fffdfb" stroke="#692849" stroke-width="4"/>
+  <path d="M535 117Q570 180 535 243" fill="none" stroke="#87345f" stroke-width="7"/>
+  <g fill="none" stroke="#397b99" stroke-width="4" stroke-linecap="round">
+    <path d="M24 130H175L405 180L535 218"/>
+    <path d="M24 230H175L405 180L535 142"/>
+    <path d="M24 180H175L405 180L535 180" opacity=".45"/>
+  </g>
+  <circle cx="405" cy="180" r="8" fill="#87345f"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c" font-size="16">
+    <text x="24" y="95">Distant light rays</text>
+    <text x="168" y="278">Cornea</text>
+    <text x="227" y="278">Lens</text>
+    <text x="358" y="230" fill="#692849" font-weight="700">Focus before retina</text>
+    <text x="505" y="88" fill="#692849" font-weight="700">Retina</text>
+  </g>
+  <path d="M482 96h44" stroke="#692849" stroke-width="2"/>
+  <text x="590" y="168" font-family="Inter, sans-serif" font-size="15" fill="#65525f">Side view</text>
+  <text x="590" y="191" font-family="Inter, sans-serif" font-size="15" fill="#65525f">not to scale</text>
+</svg>

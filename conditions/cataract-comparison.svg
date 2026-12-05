@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative comparison for cataract</title>
+  <desc id="desc">The same scene is shown clearly and with a simplified cloudy, lower-contrast view and glare. Cataract effects vary and are not identical for everyone.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dfe8ee"/><stop offset="1" stop-color="#fff9f5"/></linearGradient>
+    <radialGradient id="haze"><stop stop-color="#fff9f5" stop-opacity=".85"/><stop offset="1" stop-color="#fff9f5" stop-opacity=".22"/></radialGradient>
+    <radialGradient id="glare"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1120" height="420" rx="24" fill="#fff9f5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c">
+    <text x="40" y="46" font-size="17" font-weight="700" letter-spacing="1.2">TYPICAL VIEW</text>
+    <text x="600" y="46" font-size="17" font-weight="700" letter-spacing="1.2">CATARACT EXAMPLE</text>
+  </g>
+  <g transform="translate(20 64)">
+    <rect width="530" height="332" rx="18" fill="url(#sky)" stroke="#927483"/>
+    <circle cx="430" cy="80" r="26" fill="#fff" stroke="#87345f" stroke-width="3"/>
+    <path d="M0 220h530v112H0z" fill="#c8bfc7"/>
+    <path d="M40 192 128 112l90 80zM250 190l95-102 104 102z" fill="#9dabb1"/>
+    <path d="M70 204h110M285 201h125" stroke="#692849" stroke-width="7"/>
+    <path d="M0 270h530" stroke="#fff9f5" stroke-width="5" stroke-dasharray="25 18"/>
+    <rect x="327" y="136" width="92" height="58" rx="5" fill="#87345f"/>
+    <text x="373" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#fff9f5">MARKET</text>
+  </g>
+  <g transform="translate(570 64)">
+    <rect width="530" height="332" rx="18" fill="url(#sky)" stroke="#927483"/>
+    <circle cx="430" cy="80" r="26" fill="#fff" stroke="#87345f" stroke-width="3"/>
+    <path d="M0 220h530v112H0z" fill="#d5cdd1"/>
+    <path d="M40 192 128 112l90 80zM250 190l95-102 104 102z" fill="#b3bdc1"/>
+    <path d="M70 204h110M285 201h125" stroke="#927483" stroke-width="7"/>
+    <path d="M0 270h530" stroke="#fff9f5" stroke-width="5" stroke-dasharray="25 18"/>
+    <rect x="327" y="136" width="92" height="58" rx="5" fill="#a5798b"/>
+    <text x="373" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#fff9f5">MARKET</text>
+    <rect width="530" height="332" rx="18" fill="url(#haze)"/>
+    <circle cx="430" cy="80" r="82" fill="url(#glare)"/>
+  </g>
+</svg>

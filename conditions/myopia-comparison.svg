@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative comparison for myopia</title>
+  <desc id="desc">The same street scene is shown twice. Distant sign detail is softened in the myopia example while foreground detail stays clearer.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4e8ef"/><stop offset="1" stop-color="#fff9f5"/></linearGradient>
+    <filter id="farBlur"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+  <rect width="1120" height="420" rx="24" fill="#fff9f5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c">
+    <text x="40" y="46" font-size="17" font-weight="700" letter-spacing="1.2">TYPICAL VIEW</text>
+    <text x="600" y="46" font-size="17" font-weight="700" letter-spacing="1.2">MYOPIA EXAMPLE</text>
+  </g>
+  <g transform="translate(20 64)">
+    <rect width="530" height="332" rx="18" fill="url(#sky)" stroke="#927483"/>
+    <path d="M0 220h530v112H0z" fill="#e9d9dc"/>
+    <path d="M42 112h130v108H42zM182 88h144v132H182zM338 124h150v96H338z" fill="#d1c2d0"/>
+    <g fill="#927483"><path d="M62 132h30v32H62zM112 132h30v32H112zM205 108h36v34H205zM266 108h36v34H266zM359 144h34v34H359zM426 144h34v34H426z"/></g>
+    <rect x="213" y="158" width="112" height="45" rx="4" fill="#87345f"/>
+    <text x="269" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#fff9f5">PARK GATE</text>
+    <path d="M0 282h530" stroke="#fff9f5" stroke-width="5" stroke-dasharray="24 20"/>
+    <circle cx="450" cy="257" r="20" fill="#87345f"/><path d="M450 277v46m-22 9 22-38 22 38" fill="none" stroke="#692849" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(570 64)">
+    <rect width="530" height="332" rx="18" fill="url(#sky)" stroke="#927483"/>
+    <path d="M0 220h530v112H0z" fill="#e9d9dc"/>
+    <path d="M42 112h130v108H42zM182 88h144v132H182zM338 124h150v96H338z" fill="#d1c2d0"/>
+    <g fill="#927483" filter="url(#farBlur)"><path d="M62 132h30v32H62zM112 132h30v32H112zM205 108h36v34H205zM266 108h36v34H266zM359 144h34v34H359zM426 144h34v34H426z"/></g>
+    <g filter="url(#farBlur)"><rect x="213" y="158" width="112" height="45" rx="4" fill="#87345f"/><text x="269" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#fff9f5">PARK GATE</text></g>
+    <path d="M0 282h530" stroke="#fff9f5" stroke-width="5" stroke-dasharray="24 20"/>
+    <circle cx="450" cy="257" r="20" fill="#87345f"/><path d="M450 277v46m-22 9 22-38 22 38" fill="none" stroke="#692849" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

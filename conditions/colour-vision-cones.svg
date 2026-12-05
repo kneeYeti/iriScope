@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Cone photoreceptors and colour perception</title>
+  <desc id="desc">L, M, and S cone photoreceptors have overlapping wavelength sensitivities. The visual system combines their signals; colour vision deficiencies can change some colour distinctions without necessarily removing all colour.</desc>
+  <rect width="760" height="360" rx="20" fill="#fff9f5"/>
+  <text x="30" y="38" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#321a2c">CONE SIGNALS</text>
+  <path d="M36 86Q148 46 260 86V276Q148 316 36 276Z" fill="#f7e8ed" stroke="#927483" stroke-width="2"/>
+  <path d="M58 100Q148 70 238 100" fill="none" stroke="#87345f" stroke-width="8"/>
+  <g stroke="#321a2c" stroke-width="3" fill="#fff9f5">
+    <path d="M88 174v-36q0-15 14-15t14 15v36z"/><path d="M142 174v-36q0-15 14-15t14 15v36z"/><path d="M196 174v-36q0-15 14-15t14 15v36z"/>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#321a2c" text-anchor="middle"><text x="102" y="198">S</text><text x="156" y="198">M</text><text x="210" y="198">L</text></g>
+  <g font-family="Inter, sans-serif" font-size="13" fill="#65525f"><text x="60" y="228">Short</text><text x="128" y="228">Medium</text><text x="202" y="228">Long</text><text x="73" y="251">wavelength sensitivity</text></g>
+  <text x="30" y="330" font-family="Inter, sans-serif" font-size="13" fill="#65525f">The signals work together.</text>
+  <text x="332" y="38" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#321a2c">OVERLAPPING RESPONSES</text>
+  <path d="M374 284V76M374 284H724" fill="none" stroke="#321a2c" stroke-width="2.5"/>
+  <path d="M382 279C405 264 417 186 450 136S506 120 526 274" fill="none" stroke="#397b99" stroke-width="5"/>
+  <path d="M410 279C443 269 465 132 521 110S581 143 615 278" fill="none" stroke="#4e765e" stroke-width="5" stroke-dasharray="10 5"/>
+  <path d="M492 279C526 265 555 153 606 125S670 153 711 279" fill="none" stroke="#87345f" stroke-width="5" stroke-dasharray="3 5"/>
+  <g font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#321a2c"><text x="450" y="124">S</text><text x="531" y="98">M</text><text x="614" y="114">L</text></g>
+  <g font-family="Inter, sans-serif" font-size="12" fill="#65525f"><text x="375" y="308">Short</text><text x="682" y="308">Longer</text><text x="492" y="337">Wavelength of incoming light</text><text x="333" y="66">Relative</text><text x="333" y="81">response</text></g>
+</svg>

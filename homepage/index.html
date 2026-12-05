@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iriscope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/design-tokens.css?v=phase3-2">
+  <link rel="stylesheet" href="home.css?v=phase5-3-continuous-float">
+  <script src="../shared/app-router.js" defer></script>
+  <script src="../shared/condition-data.js" defer></script>
+  <script src="home.js?v=phase5-3-continuous-float" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conditions">Skip to condition choices</a>
+
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="homeTitle">
+      <div class="hero-copy">
+        <p class="hero-wordmark">IRISCOPE</p>
+        <h1 id="homeTitle"><span>See the world</span><span>through other eyes.</span></h1>
+        <p class="subtext">Explore how different vision conditions change the way we see everyday life.</p>
+      </div>
+
+      <div class="lens-container" id="conditions" role="group" aria-label="Choose a vision condition to simulate">
+        <div class="lens-position lens-position-myopia">
+          <button type="button" class="lens lens-myopia" onclick="goTo('myopia', event)" aria-label="Open myopia simulator">
+            <span class="lens-title">Myopia</span>
+            <span class="lens-copy" data-home-copy="myopia"></span>
+          </button>
+        </div>
+
+        <div class="lens-position lens-position-hypermetropia">
+          <button type="button" class="lens lens-hypermetropia" onclick="goTo('hypermetropia', event)" aria-label="Open hypermetropia simulator">
+            <span class="lens-title">Hypermetropia</span>
+            <span class="lens-copy" data-home-copy="hypermetropia"></span>
+          </button>
+        </div>
+
+        <div class="lens-position lens-position-cataract">
+          <button type="button" class="lens lens-cataract" onclick="goTo('cataract', event)" aria-label="Open cataract simulator">
+            <span class="lens-title">Cataract</span>
+            <span class="lens-copy" data-home-copy="cataract"></span>
+          </button>
+        </div>
+
+        <div class="lens-position lens-position-astigmatism">
+          <button type="button" class="lens lens-astigmatism" onclick="goTo('astigmatism', event)" aria-label="Open astigmatism simulator">
+            <span class="lens-title">Astigmatism</span>
+            <span class="lens-copy" data-home-copy="astigmatism"></span>
+          </button>
+        </div>
+
+        <div class="lens-position lens-position-colour-blindness">
+          <button type="button" class="lens lens-colour-blindness" onclick="goTo('colour-blindness', event)" aria-label="Open colour blindness simulator">
+            <span class="lens-title">Colour Blindness</span>
+            <span class="lens-copy" data-home-copy="colour-blindness"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trivia-section" aria-labelledby="triviaTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Quick Vision Trivia</p>
+        <h2 id="triviaTitle" class="sr-only">Quick vision facts</h2>
+      </div>
+
+      <div class="trivia-grid">
+        <article class="trivia-card">
+          <h3 data-home-fact-title="myopia"></h3>
+          <p data-home-fact-text="myopia"></p>
+        </article>
+
+        <article class="trivia-card">
+          <h3 data-home-fact-title="hypermetropia"></h3>
+          <p data-home-fact-text="hypermetropia"></p>
+        </article>
+
+        <article class="trivia-card">
+          <h3 data-home-fact-title="cataract"></h3>
+          <p data-home-fact-text="cataract"></p>
+        </article>
+
+        <article class="trivia-card">
+          <h3 data-home-fact-title="astigmatism"></h3>
+          <p data-home-fact-text="astigmatism"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

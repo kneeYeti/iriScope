@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative comparison for hypermetropia</title>
+  <desc id="desc">The same reading scene is shown twice. The nearby page detail is softened in the hypermetropia example; this does not imply that distance vision is always unaffected.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f4e8ef"/><stop offset="1" stop-color="#fff9f5"/></linearGradient>
+    <filter id="nearBlur"><feGaussianBlur stdDeviation="2.7"/></filter>
+  </defs>
+  <rect width="1120" height="420" rx="24" fill="#fff9f5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c">
+    <text x="40" y="46" font-size="17" font-weight="700" letter-spacing="1.2">TYPICAL VIEW</text>
+    <text x="600" y="46" font-size="17" font-weight="700" letter-spacing="1.2">HYPERMETROPIA EXAMPLE</text>
+  </g>
+  <g transform="translate(20 64)">
+    <rect width="530" height="332" rx="18" fill="url(#wall)" stroke="#927483"/>
+    <circle cx="420" cy="82" r="42" fill="#fff9f5" stroke="#87345f" stroke-width="6"/>
+    <path d="M420 55v29l20 14" fill="none" stroke="#692849" stroke-width="5" stroke-linecap="round"/>
+    <rect y="228" width="530" height="104" fill="#e8d8d7"/>
+    <path d="M100 242 265 205l165 37v18H100z" fill="#927483"/>
+    <path d="M130 226 264 195l136 31-136 31z" fill="#fffdfb" stroke="#692849" stroke-width="3"/>
+    <g stroke="#65525f" stroke-width="5" stroke-linecap="round"><path d="M170 222l80-18M170 235l80-18M290 205l74 16M290 219l74 16"/></g>
+    <path d="M265 195v62" stroke="#87345f" stroke-width="3"/>
+  </g>
+  <g transform="translate(570 64)">
+    <rect width="530" height="332" rx="18" fill="url(#wall)" stroke="#927483"/>
+    <circle cx="420" cy="82" r="42" fill="#fff9f5" stroke="#87345f" stroke-width="6"/>
+    <path d="M420 55v29l20 14" fill="none" stroke="#692849" stroke-width="5" stroke-linecap="round"/>
+    <rect y="228" width="530" height="104" fill="#e8d8d7"/>
+    <path d="M100 242 265 205l165 37v18H100z" fill="#927483"/>
+    <path d="M130 226 264 195l136 31-136 31z" fill="#fffdfb" stroke="#692849" stroke-width="3"/>
+    <g filter="url(#nearBlur)" stroke="#65525f" stroke-width="5" stroke-linecap="round"><path d="M170 222l80-18M170 235l80-18M290 205l74 16M290 219l74 16"/></g>
+    <path d="M265 195v62" stroke="#87345f" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Astigmatism: different directions focus differently</title>
+  <desc id="desc">A simplified eye cross-section uses two labelled ray paths. They represent principal meridians with different focusing power and separate focal regions relative to the retina.</desc>
+  <rect width="760" height="360" rx="20" fill="#fff9f5"/>
+  <path d="M112 180C167 75 420 62 565 180 420 298 167 285 112 180Z" fill="#f7e8ed" stroke="#321a2c" stroke-width="4"/>
+  <path d="M126 112Q87 180 126 248" fill="none" stroke="#87345f" stroke-width="8"/>
+  <ellipse cx="250" cy="180" rx="25" ry="57" fill="#fffdfb" stroke="#692849" stroke-width="4"/>
+  <path d="M535 117Q570 180 535 243" fill="none" stroke="#87345f" stroke-width="7"/>
+  <g fill="none" stroke="#397b99" stroke-width="3.5" stroke-linecap="round">
+    <path d="M24 125H175L420 160L535 200"/>
+    <path d="M24 155H175L420 160L535 120"/>
+  </g>
+  <g fill="none" stroke="#87345f" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round">
+    <path d="M24 215H175L650 200"/>
+    <path d="M24 245H175L650 200"/>
+  </g>
+  <path d="M412 148v24" stroke="#321a2c" stroke-width="5"/>
+  <path d="M642 188v24" stroke="#321a2c" stroke-width="5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c" font-size="15">
+    <text x="24" y="96">Parallel light</text>
+    <text x="168" y="286">Cornea</text>
+    <text x="227" y="286">Lens</text>
+    <text x="352" y="115" font-weight="700">Meridian A focus</text>
+    <text x="565" y="244" font-weight="700">Meridian B focus</text>
+    <text x="492" y="95" fill="#692849" font-weight="700">Retina</text>
+    <text x="24" y="330" fill="#65525f" font-size="14">Schematic: focusing varies by direction; not to scale.</text>
+  </g>
+  <path d="M500 101h28" stroke="#692849" stroke-width="2"/>
+</svg>

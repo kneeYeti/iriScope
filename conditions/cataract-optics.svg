@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Cataract: a cloudy lens changes the light path</title>
+  <desc id="desc">Two simplified eye cross-sections compare a clear lens, which focuses rays on the retina, with a cloudy lens where some rays are scattered and the image is less sharply focused.</desc>
+  <rect width="760" height="360" rx="20" fill="#fff9f5"/>
+  <g font-family="Inter, sans-serif" fill="#321a2c" font-size="15" font-weight="700">
+    <text x="74" y="38">CLEAR LENS</text>
+    <text x="454" y="38">CLOUDY LENS</text>
+  </g>
+  <g transform="translate(0 26)">
+    <path d="M28 154C73 78 250 75 352 154 250 233 73 230 28 154Z" fill="#f7e8ed" stroke="#321a2c" stroke-width="3"/>
+    <path d="M43 111Q16 154 43 197" fill="none" stroke="#87345f" stroke-width="6"/>
+    <ellipse cx="138" cy="154" rx="18" ry="44" fill="#fffdfb" stroke="#692849" stroke-width="3"/>
+    <path d="M326 112Q350 154 326 196" fill="none" stroke="#87345f" stroke-width="6"/>
+    <g fill="none" stroke="#397b99" stroke-width="3.5" stroke-linecap="round"><path d="M8 112H74L138 154L326 154"/><path d="M8 196H74L138 154L326 154"/></g>
+    <circle cx="326" cy="154" r="6" fill="#87345f"/>
+    <path d="M408 154C453 78 630 75 732 154 630 233 453 230 408 154Z" fill="#f7e8ed" stroke="#321a2c" stroke-width="3"/>
+    <path d="M423 111Q396 154 423 197" fill="none" stroke="#87345f" stroke-width="6"/>
+    <ellipse cx="518" cy="154" rx="18" ry="44" fill="#d6c99e" fill-opacity=".8" stroke="#692849" stroke-width="3"/>
+    <path d="M706 112Q730 154 706 196" fill="none" stroke="#87345f" stroke-width="6"/>
+    <g fill="none" stroke="#397b99" stroke-width="3.5" stroke-linecap="round"><path d="M388 112H454L518 154L706 128"/><path d="M388 196H454L518 154L706 180"/></g>
+    <g fill="none" stroke="#87345f" stroke-width="2.5" stroke-dasharray="6 6"><path d="M518 154 706 105"/><path d="M518 154 706 207"/><path d="M518 154 690 154"/></g>
+    <path d="M508 132q10-10 20 0v44q-10 10-20 0z" fill="#fff9f5" fill-opacity=".55"/>
+  </g>
+  <g font-family="Inter, sans-serif" fill="#65525f" font-size="13">
+    <text x="56" y="326">Light focuses on the retina</text>
+    <text x="434" y="326">Clouding scatters some light</text>
+  </g>
+</svg>
