@@ -6,6 +6,8 @@
 
 Iriscope is a browser-based simulator for exploring how different vision conditions can change the appearance of a familiar scene.
 
+**Live site:** [Try Iriscope on GitHub Pages](https://kneeyeti.github.io/iriScope/homepage/).
+
 ## Features
 
 - Drop in an image or choose one of three sample scenes: phone reading, laptop view, or street distance.
