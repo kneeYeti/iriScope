@@ -1,16 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iriscope</title>
+  <title>Iriscope &ndash; Interactive Vision Condition Simulator</title>
+  <meta name="description" content="See the world through other eyes. Explore interactive simulations of myopia, hypermetropia, astigmatism, cataract and colour vision deficiency.">
+  <link rel="canonical" href="https://kneeyeti.github.io/iriScope/homepage/">
+  <meta property="og:title" content="Iriscope &ndash; Interactive Vision Condition Simulator">
+  <meta property="og:description" content="See the world through other eyes. Explore interactive simulations of myopia, hypermetropia, astigmatism, cataract and colour vision deficiency.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kneeyeti.github.io/iriScope/homepage/">
+  <meta property="og:site_name" content="Iriscope">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://kneeyeti.github.io/iriScope/assets/branding/iriscope-social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Iriscope branding with pearlescent pink bubbles and the tagline See the world through other eyes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Iriscope &ndash; Interactive Vision Condition Simulator">
+  <meta name="twitter:description" content="See the world through other eyes. Explore interactive simulations of myopia, hypermetropia, astigmatism, cataract and colour vision deficiency.">
+  <meta name="twitter:image" content="https://kneeyeti.github.io/iriScope/assets/branding/iriscope-social-preview.png">
+  <meta name="twitter:image:alt" content="Iriscope branding with pearlescent pink bubbles and the tagline See the world through other eyes.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://kneeyeti.github.io/iriScope/homepage/#webpage",
+        "name": "Iriscope \u2013 Interactive Vision Condition Simulator",
+        "url": "https://kneeyeti.github.io/iriScope/homepage/",
+        "description": "See the world through other eyes. Explore interactive simulations of myopia, hypermetropia, astigmatism, cataract and colour vision deficiency.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://kneeyeti.github.io/iriScope/homepage/#website"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kneeyeti.github.io/iriScope/homepage/#website",
+        "name": "Iriscope",
+        "url": "https://kneeyeti.github.io/iriScope/homepage/",
+        "description": "Explore educational simulations of how different vision conditions can change everyday scenes.",
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/design-tokens.css?v=phase3-2">
-  <link rel="stylesheet" href="home.css?v=phase5-3-continuous-float">
-  <script src="../shared/app-router.js" defer></script>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../assets/branding/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/branding/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/branding/apple-touch-icon.png">
+  <link rel="stylesheet" href="../shared/design-tokens.css?v=phase7a-2">
+  <link rel="stylesheet" href="home.css?v=phase7a-3">
+  <script src="../shared/app-router.js?v=phase7a-4-6" defer></script>
   <script src="../shared/condition-data.js" defer></script>
   <script src="home.js?v=phase5-3-continuous-float" defer></script>
 </head>
@@ -23,43 +70,43 @@
       <div class="hero-copy">
         <p class="hero-wordmark">IRISCOPE</p>
         <h1 id="homeTitle"><span>See the world</span><span>through other eyes.</span></h1>
-        <p class="subtext">Explore how different vision conditions change the way we see everyday life.</p>
+        <p class="subtext">Explore educational simulations of how different vision conditions can change everyday scenes.</p>
       </div>
 
-      <div class="lens-container" id="conditions" role="group" aria-label="Choose a vision condition to simulate">
+      <div class="lens-container" id="conditions" role="group" aria-label="Choose a vision condition to simulate" tabindex="-1">
         <div class="lens-position lens-position-myopia">
-          <button type="button" class="lens lens-myopia" onclick="goTo('myopia', event)" aria-label="Open myopia simulator">
+          <a id="lens-myopia" class="lens lens-myopia" href="../Simulate/simulate.html?condition=myopia" aria-label="Open Myopia simulator">
             <span class="lens-title">Myopia</span>
             <span class="lens-copy" data-home-copy="myopia"></span>
-          </button>
+          </a>
         </div>
 
         <div class="lens-position lens-position-hypermetropia">
-          <button type="button" class="lens lens-hypermetropia" onclick="goTo('hypermetropia', event)" aria-label="Open hypermetropia simulator">
+          <a id="lens-hypermetropia" class="lens lens-hypermetropia" href="../Simulate/simulate.html?condition=hypermetropia" aria-label="Open Hypermetropia simulator">
             <span class="lens-title">Hypermetropia</span>
             <span class="lens-copy" data-home-copy="hypermetropia"></span>
-          </button>
+          </a>
         </div>
 
         <div class="lens-position lens-position-cataract">
-          <button type="button" class="lens lens-cataract" onclick="goTo('cataract', event)" aria-label="Open cataract simulator">
+          <a id="lens-cataract" class="lens lens-cataract" href="../Simulate/simulate.html?condition=cataract" aria-label="Open Cataract simulator">
             <span class="lens-title">Cataract</span>
             <span class="lens-copy" data-home-copy="cataract"></span>
-          </button>
+          </a>
         </div>
 
         <div class="lens-position lens-position-astigmatism">
-          <button type="button" class="lens lens-astigmatism" onclick="goTo('astigmatism', event)" aria-label="Open astigmatism simulator">
+          <a id="lens-astigmatism" class="lens lens-astigmatism" href="../Simulate/simulate.html?condition=astigmatism" aria-label="Open Astigmatism simulator">
             <span class="lens-title">Astigmatism</span>
             <span class="lens-copy" data-home-copy="astigmatism"></span>
-          </button>
+          </a>
         </div>
 
         <div class="lens-position lens-position-colour-blindness">
-          <button type="button" class="lens lens-colour-blindness" onclick="goTo('colour-blindness', event)" aria-label="Open colour blindness simulator">
+          <a id="lens-colour-blindness" class="lens lens-colour-blindness" href="../Simulate/simulate.html?condition=colour-blindness" aria-label="Open Colour Blindness simulator">
             <span class="lens-title">Colour Blindness</span>
             <span class="lens-copy" data-home-copy="colour-blindness"></span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

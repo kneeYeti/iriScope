@@ -15,20 +15,18 @@ document.querySelectorAll("[data-home-fact-text]").forEach((node) => {
 });
 
 const lensContainer = document.querySelector(".lens-container");
+const lenses = lensContainer?.querySelectorAll("a.lens") || [];
+const app = window.IRISCOPE_APP;
+let isInViewport = false;
+let visibilityObserver = null;
+let rippleTimer = null;
+let activeRipple = null;
+
+function updateMotionState() {
+  lensContainer.classList.toggle("motion-suspended", document.hidden || !isInViewport);
+}
+
 if (lensContainer) {
-  let isInViewport = false;
-  let visibilityObserver = null;
-
-  const updateMotionState = () => {
-    if (!lensContainer.isConnected) {
-      visibilityObserver?.disconnect();
-      document.removeEventListener("visibilitychange", updateMotionState);
-      return;
-    }
-
-    lensContainer.classList.toggle("motion-suspended", document.hidden || !isInViewport);
-  };
-
   if ("IntersectionObserver" in window) {
     visibilityObserver = new IntersectionObserver(([entry]) => {
       isInViewport = entry.isIntersecting;
@@ -43,40 +41,47 @@ if (lensContainer) {
   updateMotionState();
 }
 
-function goTo(condition, event) {
-  const conditionData = window.getIriscopeCondition(condition);
+function goTo(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  clearTimeout(rippleTimer);
+  activeRipple?.remove();
   const ripple = document.createElement("span");
   ripple.classList.add("ripple");
 
   const lens = event.currentTarget;
+  const destination = lens.href;
   const rect = lens.getBoundingClientRect();
-  const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
+  const x = event.detail ? event.clientX - rect.left : rect.width / 2;
+  const y = event.detail ? event.clientY - rect.top : rect.height / 2;
 
   ripple.style.left = `${x}px`;
   ripple.style.top = `${y}px`;
 
   lens.appendChild(ripple);
+  activeRipple = ripple;
 
-  setTimeout(() => {
+  rippleTimer = setTimeout(() => {
     ripple.remove();
-    const destination = conditionData.entryTarget === "guide"
-      ? `../conditions/${encodeURIComponent(condition)}.html`
-      : `../Simulate/simulate.html?condition=${encodeURIComponent(condition)}`;
-
-    if (window.IRISCOPE_APP?.navigate) {
+    activeRipple = null;
+    rippleTimer = null;
+    if (window.IRISCOPE_APP?.navigate && /^https?:$/.test(window.location.protocol)) {
       window.IRISCOPE_APP.navigate(destination);
       return;
     }
-
-    if (conditionData.entryTarget === "guide") {
-      window.location.href = `../conditions/${encodeURIComponent(condition)}.html`;
-      return;
-    }
-
-    window.location.href = `../Simulate/simulate.html?condition=${encodeURIComponent(condition)}`;
+    window.location.href = destination;
   }, 400);
 }
 
-window.goTo = goTo;
+lenses.forEach((lens) => lens.addEventListener("click", goTo));
+if (app) app.homepage = {
+  dispose() {
+    visibilityObserver?.disconnect();
+    document.removeEventListener("visibilitychange", updateMotionState);
+    clearTimeout(rippleTimer);
+    activeRipple?.remove();
+    lenses.forEach((lens) => lens.removeEventListener("click", goTo));
+    app.homepage = null;
+  }
+};
 })();

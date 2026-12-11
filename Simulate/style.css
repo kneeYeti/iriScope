@@ -11,24 +11,6 @@ body {
   min-height: 100vh;
 }
 
-.skip-link {
-  position: absolute;
-  left: 16px;
-  top: 12px;
-  z-index: 50;
-  transform: translateY(-140%);
-  padding: 10px 14px;
-  border-radius: var(--radius-control);
-  background: var(--accent-deep);
-  color: white;
-  text-decoration: none;
-  transition: transform 0.16s ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
 .filter-defs {
   position: absolute;
   width: 0;
@@ -82,35 +64,7 @@ p {
 }
 
 .home-button {
-  position: absolute;
-  top: 18px;
-  left: 0;
-  z-index: 20;
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 252, 250, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow:
-    inset 0 10px 18px rgba(255, 255, 255, 0.56),
-    0 14px 30px rgba(85, 42, 63, 0.12);
-  color: var(--accent-deep);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-  backdrop-filter: blur(14px) saturate(120%);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.home-button:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 10px 18px rgba(255, 255, 255, 0.62),
-    0 18px 34px rgba(85, 42, 63, 0.16);
+  top: 10px;
 }
 
 .topbar {
@@ -210,7 +164,7 @@ p {
   padding: 6px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff9f5;
+  background: var(--bg);
   box-shadow: 0 10px 24px rgba(85, 42, 63, 0.14);
   text-align: left;
 }
@@ -242,10 +196,6 @@ p {
 
 .condition-menu a span[hidden] {
   display: none;
-}
-
-.home-button {
-  top: 10px;
 }
 
 .simulator-header {
@@ -589,12 +539,6 @@ p {
   display: flex;
   gap: 20px;
   align-items: stretch;
-  --cataract-haze: 0;
-  --cataract-haze-soft: 0;
-  --cataract-glare: 0;
-  --astigmatism-streak: 0;
-  --astigmatism-sheen: 0;
-  --astigmatism-angle: -12deg;
   width: min(100%, 630px);
   flex: 1 1 auto;
   height: 345px;
@@ -642,25 +586,6 @@ p {
   box-shadow: 0 8px 18px rgba(85, 42, 63, 0.08);
 }
 
-.simulated-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, var(--cataract-glare)), transparent 26%),
-    linear-gradient(135deg, rgba(255, 244, 218, var(--cataract-haze)), rgba(255, 255, 255, var(--cataract-haze-soft))),
-    repeating-linear-gradient(var(--astigmatism-angle), rgba(255, 255, 255, var(--astigmatism-streak)) 0 2px, rgba(255, 255, 255, 0) 2px 12px),
-    linear-gradient(var(--astigmatism-angle), rgba(255, 255, 255, var(--astigmatism-sheen)), rgba(255, 255, 255, 0) 34%);
-  mix-blend-mode: screen;
-  transition: opacity 0.2s ease;
-}
-
-.image-container.condition-cataract .simulated-overlay,
-.image-container.condition-astigmatism .simulated-overlay {
-  opacity: 1;
-}
-
 #original,
 #preview {
   position: absolute;
@@ -681,12 +606,6 @@ p {
   opacity: 0;
   transition: opacity 0.3s ease;
   filter: none !important;
-}
-
-#blurOverlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
 }
 
 .empty-state {
@@ -944,15 +863,6 @@ p {
   box-shadow: none;
 }
 
-.colour-subtype-label {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-tight);
-  color: var(--ink);
-}
-
 label {
   font-family: var(--font-ui);
   font-size: var(--font-size-control);
@@ -969,6 +879,7 @@ label {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  min-height: 24px;
   position: relative;
   accent-color: var(--accent);
   background: transparent;
@@ -1019,14 +930,18 @@ label {
   margin-top: 14px;
 }
 
-#diopterSlider::-webkit-slider-runnable-track {
+#diopterSlider::-webkit-slider-runnable-track,
+#cylinderAxis::-webkit-slider-runnable-track,
+#colourSeverity:not(:disabled)::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(241, 225, 232, 0.95), rgba(219, 205, 215, 0.95));
   box-shadow: inset 0 1px 3px rgba(90, 49, 71, 0.12);
 }
 
-#diopterSlider::-webkit-slider-thumb {
+#diopterSlider::-webkit-slider-thumb,
+#cylinderAxis::-webkit-slider-thumb,
+#colourSeverity:not(:disabled)::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 20px;
@@ -1038,14 +953,18 @@ label {
   box-shadow: 0 10px 20px rgba(126, 45, 83, 0.24);
 }
 
-#diopterSlider::-moz-range-track {
+#diopterSlider::-moz-range-track,
+#cylinderAxis::-moz-range-track,
+#colourSeverity:not(:disabled)::-moz-range-track {
   height: 8px;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(241, 225, 232, 0.95), rgba(219, 205, 215, 0.95));
   box-shadow: inset 0 1px 3px rgba(90, 49, 71, 0.12);
 }
 
-#diopterSlider::-moz-range-thumb {
+#diopterSlider::-moz-range-thumb,
+#cylinderAxis::-moz-range-thumb,
+#colourSeverity:not(:disabled)::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -1313,6 +1232,11 @@ label {
   outline-offset: 2px;
 }
 
+.presets button.is-active:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
 .sample-button:disabled,
 .presets button:disabled,
 .reset-button:disabled,
@@ -1372,21 +1296,29 @@ label {
 }
 
 #diopterSlider::-webkit-slider-runnable-track,
+#cylinderAxis::-webkit-slider-runnable-track,
+#colourSeverity:not(:disabled)::-webkit-slider-runnable-track,
 #focus::-webkit-slider-runnable-track {
   background: var(--border);
 }
 
 #diopterSlider::-moz-range-track,
+#cylinderAxis::-moz-range-track,
+#colourSeverity:not(:disabled)::-moz-range-track,
 #focus::-moz-range-track {
   background: var(--border);
 }
 
 #diopterSlider::-webkit-slider-thumb,
+#cylinderAxis::-webkit-slider-thumb,
+#colourSeverity:not(:disabled)::-webkit-slider-thumb,
 #focus::-webkit-slider-thumb {
   background: linear-gradient(135deg, var(--accent), var(--accent-deep));
 }
 
 #diopterSlider::-moz-range-thumb,
+#cylinderAxis::-moz-range-thumb,
+#colourSeverity:not(:disabled)::-moz-range-thumb,
 #focus::-moz-range-thumb {
   background: linear-gradient(135deg, var(--accent), var(--accent-deep));
 }
@@ -1420,10 +1352,6 @@ label {
     min-height: 0;
     height: 64px;
     padding: 0 0 0 60px;
-  }
-
-  .home-button {
-    top: 10px;
   }
 
   .simulator-steps {
@@ -1880,9 +1808,7 @@ label {
 }
 
 .image-workspace .image-container:not(.has-image) .image-panel,
-.image-workspace .image-container:not(.has-image) .image-label,
-.image-workspace .image-container:not(.has-image) #blurOverlay,
-.image-workspace .image-container:not(.has-image) .simulated-overlay {
+.image-workspace .image-container:not(.has-image) .image-label {
   display: none !important;
 }
 
@@ -2477,6 +2403,68 @@ label {
   justify-items: start;
 }
 
+#cvdPreview {
+  position: absolute;
+  background: rgba(67, 47, 61, 0.06);
+  pointer-events: none;
+}
+
+.cvd-active #preview {
+  visibility: hidden;
+}
+
+#cataractPreview {
+  position: absolute;
+  pointer-events: none;
+}
+
+.cataract-active #preview {
+  visibility: hidden;
+}
+
+.cataract-controls #diopterSlider {
+  min-height: 24px;
+}
+
+.colour-severity-control {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.colour-severity-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+#colourSeverityValue {
+  font: var(--font-weight-semibold) var(--font-size-control)/1.3 var(--font-ui);
+  color: var(--accent-deep);
+}
+
+#colourSeverity {
+  width: 100%;
+  min-width: 0;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#colourSeverity:not(:disabled),
+#cylinderAxis {
+  appearance: none;
+  background: transparent;
+}
+
+#cvdRenderStatus:empty,
+#cataractRenderStatus:empty {
+  position: absolute;
+}
+
 .adjust-step .presets,
 .adjust-step .colour-subtype-buttons {
   justify-content: flex-start;
@@ -2696,4 +2684,207 @@ label {
 .adjust-step .reset-button {
   width: 100%;
   box-sizing: border-box;
+}
+
+/* Limit the filtered tail to the fitted image box without resizing the image. */
+.condition-optical #preview {
+  clip-path: inset(0);
+  transition-property: opacity;
+}
+
+.optical-controls .vision-readout-tag {
+  white-space: normal;
+}
+
+.optical-controls #diopterValue,
+.astigmatism-controls #diopterValue {
+  width: max-content;
+  white-space: nowrap;
+}
+
+.astig-preview {
+  position: absolute;
+  overflow: hidden;
+  background: rgba(67, 47, 61, 0.06);
+  pointer-events: none;
+}
+
+.astig-active #preview {
+  visibility: hidden;
+}
+
+.astig-filter-plane,
+#astigSource {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+/* Filter in the rotated plane; the counter-rotation keeps the image upright. */
+.astig-filter-plane {
+  filter: url(#directionalAstigmatismFilter);
+  transform: rotate(var(--astig-rotation, 0deg));
+}
+
+#astigSource {
+  object-fit: contain;
+  transform: rotate(calc(-1 * var(--astig-rotation, 0deg)));
+}
+
+.astig-controls {
+  margin-top: 14px;
+}
+
+.astig-axis-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#cylinderAxisValue {
+  color: var(--accent-deep);
+  font: var(--font-weight-semibold) var(--font-size-control)/1.3 var(--font-ui);
+}
+
+#cylinderAxis {
+  width: 100%;
+  min-height: 24px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.optical-readouts[hidden],
+.advanced-optical-settings[hidden],
+.accommodation-controls[hidden] {
+  display: none;
+}
+
+.optical-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: var(--font-size-label)/1.35 var(--font-ui);
+}
+
+.optical-readouts dd {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.advanced-optical-settings {
+  margin: 14px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.advanced-optical-settings summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 7px 9px;
+  border-radius: inherit;
+  color: var(--accent-deep);
+  font: var(--font-weight-semibold) var(--font-size-control)/1.35 var(--font-ui);
+  cursor: pointer;
+}
+
+.advanced-optical-settings summary span {
+  display: block;
+  color: var(--muted);
+  font: var(--font-size-label)/1.35 var(--font-ui);
+}
+
+.accommodation-controls {
+  min-inline-size: 0;
+  margin: 6px 9px 9px;
+  padding: 0;
+  border: 0;
+}
+
+.accommodation-controls .control-hint {
+  margin: 4px 0 8px;
+}
+
+.accommodation-controls legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--ink);
+  font: var(--font-weight-medium) var(--font-size-control)/1.3 var(--font-ui);
+}
+
+.accommodation-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.accommodation-options label {
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--accent-deep);
+  text-align: center;
+  cursor: pointer;
+}
+
+.accommodation-options label span {
+  font-size: var(--font-size-label);
+}
+
+.accommodation-options input:checked + label {
+  background: var(--accent-deep);
+  color: white;
+  font-weight: var(--font-weight-semibold);
+}
+
+.accommodation-options input:focus-visible + label {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 2px;
+}
+
+/* Keep focus and touch targets usable without enlarging the visible rail. */
+.topbar .brand {
+  min-height: 24px;
+}
+
+.condition-menu {
+  box-sizing: border-box;
+  max-height: min(320px, 55dvh);
+  overflow-y: auto;
+}
+
+.condition-menu a:focus-visible {
+  outline-offset: -3px;
+}
+
+.colour-subtype-button,
+.optical-readouts,
+.accommodation-options label {
+  overflow-wrap: anywhere;
+}
+
+.colour-subtype-button[aria-pressed="true"],
+.presets button[aria-pressed="true"],
+.accommodation-options input:checked + label {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+#workspaceTitle:focus-visible,
+#imageWorkspace:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.simulator-steps:has(.simulator-script-note) :is(.image-workspace-frame, .adjust-step) {
+  display: none;
 }

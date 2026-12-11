@@ -13,23 +13,6 @@ body {
     linear-gradient(180deg, var(--bg), var(--bg-soft));
 }
 
-.skip-link {
-  position: absolute;
-  left: 16px;
-  top: 12px;
-  z-index: 50;
-  transform: translateY(-140%);
-  padding: 10px 14px;
-  border-radius: var(--radius-control);
-  background: var(--accent-deep);
-  color: white;
-  transition: transform 0.16s ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -43,34 +26,7 @@ a {
 }
 
 .home-button {
-  position: absolute;
   top: 18px;
-  left: 0;
-  z-index: 20;
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 252, 250, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow:
-    inset 0 10px 18px rgba(255, 255, 255, 0.56),
-    0 14px 30px rgba(85, 42, 63, 0.12);
-  color: var(--accent-deep);
-  font-size: 22px;
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
-  backdrop-filter: blur(14px) saturate(120%);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.home-button:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 10px 18px rgba(255, 255, 255, 0.62),
-    0 18px 34px rgba(85, 42, 63, 0.16);
 }
 
 .topbar {
@@ -147,6 +103,7 @@ a {
   font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
 }
 
 .guide-introduction {
@@ -397,6 +354,13 @@ summary:focus-visible,
   outline-offset: var(--focus-offset);
 }
 
+.reference-list a {
+  display: inline-block;
+  min-height: 24px;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 900px) {
   .topbar {
     align-items: flex-start;
@@ -439,7 +403,7 @@ summary:focus-visible,
   .guide-intro,
   .guide-feature-grid,
   .guide-footer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .guide-intro {
