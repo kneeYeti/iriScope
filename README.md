@@ -1,53 +1,74 @@
 # Iriscope
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-663399?logo=css&logoColor=white)
-![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+*See the world through other eyes.*
 
-Iriscope is a browser-based simulator for exploring how different vision conditions can change the appearance of a familiar scene.
+Iriscope is an interactive, browser-based vision simulator that explores how different vision conditions affect the perception of everyday images.
 
-**Live site:** [Try Iriscope on GitHub Pages](https://kneeyeti.github.io/iriScope/homepage/).
+The project began with my own experience of myopia and an interest in understanding how differently people perceive the same surroundings. It combines vision science, mathematical modelling and client-side image processing to make these differences easier to visualise.
+
+[**Explore Iriscope**](https://kneeyeti.github.io/iriScope/homepage/)
+
+[![Iriscope homepage with the wordmark, five pearlescent condition bubbles and quick vision facts](assets/screenshots/homepage-v1.1.webp)](assets/screenshots/homepage-v1.1.webp)
 
 ## Features
+Upload your own image or choose one of three sample scenes. Compare the original and simulated views side by side in a responsive workspace. Advanced optical controls are available for the refractive models. Per-condition settings are preserved as you switch views within a session; refreshing starts a new session. The illustrated guides explain each condition and its everyday effects.
 
-- Drop in an image or choose one of three sample scenes: phone reading, laptop view, or street distance.
-- Compare the original and simulated views side by side as you adjust the controls. Both previews use the same scale and keep the full image in frame.
-- Open any condition's illustrated guide for everyday examples and references, then return to the same image and settings.
-
-## Conditions
-
-| Condition | What the simulator shows |
+| Vision condition | Simulation |
 | --- | --- |
-| Myopia (nearsightedness) | Distant details blur more than nearby ones. Change the viewing distance or dioptre setting to compare. |
-| Hypermetropia (farsightedness) | Nearby details blur more than distant ones. It uses the same controls as myopia, with the opposite distance response. |
-| Cataract | Increasing cloudiness softens detail and washes out contrast, with haze and glare over the scene. |
-| Astigmatism | Directional blur and faint doubled edges are most noticeable on text, fine lines, and other high-contrast details. |
-| Colour blindness | Protanopia, deuteranopia, and tritanopia presets show how some colours can become harder to tell apart. |
+| [Myopia](https://kneeyeti.github.io/iriScope/conditions/myopia.html) | Distance-dependent optical blur |
+| [Hypermetropia](https://kneeyeti.github.io/iriScope/conditions/hypermetropia.html) | Refractive defocus and accommodation |
+| [Astigmatism](https://kneeyeti.github.io/iriScope/conditions/astigmatism.html) | Directional blur with adjustable cylinder and axis |
+| [Cataract](https://kneeyeti.github.io/iriScope/conditions/cataract.html) | Light scattering, halos and reduced colour transmission |
+| [Colour vision deficiency](https://kneeyeti.github.io/iriScope/conditions/colour-blindness.html) | Protan, Deutan and Tritan simulations |
 
-The effects are educational approximations, not a vision test or a diagnostic tool.
+[![Original red and green walking routes beside the Deutan simulation, where the route colours converge](assets/screenshots/simulator-v1.1.webp)](assets/screenshots/simulator-v1.1.webp)
 
-## How it works
+### Animated image comparison
 
-- One simulator page uses shared JavaScript configuration to select the controls and presets for each condition.
-- CSS filters handle distance-weighted blur and colour shifts. Cataract adds haze and glare overlays, while astigmatism uses an SVG filter for directional blur and offset copies of edges.
-- Uploaded images stay in the browser as temporary object URLs. A small History API router keeps images and settings in memory while you browse the site. Refreshing the page clears that session.
+[![A train moves through both Myopia previews, with the simulated view blurred](assets/screenshots/myopia-animated-comparison.gif)](assets/screenshots/myopia-animated-comparison.gif)
 
-## Preview
+An original animated GIF plays in both views while Myopia blurs the simulated view. Optical filters that render the animated image preserve playback; Canvas-based effects may sample a single frame.
 
-**Homepage**
+[Replay the GIF](assets/screenshots/myopia-animated-comparison.gif)
 
-<a href="assets/screenshots/homepage-desktop.webp"><img src="assets/screenshots/homepage-desktop.webp" alt="Iriscope homepage with five condition bubbles and vision trivia" width="680"></a>
+## Simulation methodology
+For myopia and hypermetropia, signed refractive power and object vergence set the focusing demand in dioptres. Accommodation is bounded; the magnitude of the residual defocus sets the width of a Gaussian approximation. Astigmatism uses an isolated minus-cylinder model at optical infinity, with blur oriented perpendicular to the cylinder axis.
 
-**Simulator demo**
+The colour engine applies published Machado matrices for variable Protan and Deutan severity and a Brettel-derived sRGB transform for fixed full-strength Tritan. Cataract processing combines narrow blur, broader scattering and reduced channel transmission in linear light. Its coefficients are illustrative, not calibrated to clinical measurements.
 
-<a href="assets/screenshots/simulator-preview.gif"><img src="assets/screenshots/simulator-preview.gif" alt="Animated preview of the original and simulated views in the Iriscope simulator" width="680"></a>
+## Architecture and implementation
+Iriscope runs on GitHub Pages as static HTML, CSS and JavaScript. A shared router handles navigation and keeps session state in memory. Separate simulation engines drive CSS blur for spherical defocus, SVG directional filtering for astigmatism, and the Canvas API for colour and scatter previews. A dedicated Web Worker computes the Cataract effect.
 
-## Run locally
+## Testing and validation
+The v1.1 release was evaluated through automated testing, independent numerical reference comparisons, browser compatibility checks and hosted release verification.
 
-From the project root, start a static server:
+- 53 passing automated tests.
+- Independent numerical validation of the simulation models.
+- 16 exact fitted-preview matches between the accepted release and hosted application.
+- All 20 ordered condition transitions verified.
+- All 50 hosted runtime files matched against the accepted release.
+- Selected workflows tested in Edge, Chrome and Firefox.
+
+These checks validate the software implementation, not its clinical accuracy. The automated test suite is maintained separately from the public deployment repository.
+
+## Running locally
+Use Git and Python 3. No build or package installation is needed.
 
 ```sh
-python -m http.server 8000
+git clone https://github.com/kneeYeti/iriScope.git
+cd iriScope
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the homepage](http://localhost:8000/homepage/index.html). No build step or package installation is required.
+Open [http://127.0.0.1:8000/homepage/](http://127.0.0.1:8000/homepage/). Direct `file://` access is unsupported because browser restrictions can block route fetching or the Cataract worker.
+
+## Privacy and security
+Images are processed in the browser. Uploads are checked by content and limited to 25 MiB, 24 million pixels and 8,192 pixels per side. Rejected uploads preserve the previous image and settings. The app releases temporary object URLs and workers when no longer needed. Hosted checks observed no upload contents or filenames sent over the network; normal page and Google Fonts requests still occur.
+
+## Known limitations
+Iriscope is educational, not a vision test or diagnostic tool. It uses fixed optical and display assumptions and applies one simulated distance to the whole image. Canvas effects can sample a single frame from animated input. Browser and accessibility checks were scoped and do not establish full WCAG conformance. If Gallery selection fails on the tested Samsung Galaxy A12, use Files or File Manager.
+
+## References and credits
+- [Cholewiak, Love and Banks (2018)](https://pubmed.ncbi.nlm.nih.gov/30193343/) on defocus, and [van den Berg (2017)](https://pubmed.ncbi.nlm.nih.gov/28271538/) on ocular straylight.
+- [Machado, Oliveira and Fernandes (2009)](https://pubmed.ncbi.nlm.nih.gov/19834201/) and their [published matrices](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html); [Brettel, Vienot and Mollon (1997)](https://vision.psychol.cam.ac.uk/jdmollon/papers/Dichromatsimulation.pdf), with sRGB coefficients from [Nicolas Burrus / libDaltonLens](https://github.com/DaltonLens/libDaltonLens/blob/1a01fc1bf8d8dd419af8343b80b05e98ba50a75d/libDaltonLens.c#L137-L150), released upstream under the [Unlicense](https://raw.githubusercontent.com/DaltonLens/libDaltonLens/1a01fc1bf8d8dd419af8343b80b05e98ba50a75d/LICENSE).
+- [Inter](https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt) and [Playfair Display](https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/OFL.txt) are served by Google Fonts under SIL OFL 1.1. The comparison uses an original fictional wayfinding chart.
